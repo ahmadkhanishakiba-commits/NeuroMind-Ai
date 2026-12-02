@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroMind AI</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: Tahoma, sans-serif;
+  color: white;
+  background: linear-gradient(140deg,#09051c,#29104e,#501b75);
+}
+header {
+  color: #d9a4ff;
+  font-size: 24px;
+  font-weight: bold;
+}
+.hero {
+  text-align: center;
+  padding: 35px 5px;
+}
+.brain { font-size: 75px; }
+h1 { font-size: 25px; }
+p { line-height: 2; color: #d5c5ec; }
+.card {
+  background: #ffffff15;
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 0;
+}
+h3 { color: #e2b9ff; }
+input {
+  width: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: none;
+  margin: 10px 0;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#873dff,#d04ed5);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+.result { color: #e7c9ff; }
+</style>
+</head>
+<body>
+
+<header>✦ NeuroMind AI</header>
+
+<div class="hero">
+<div class="brain">🧠</div>
+<h1>به دنیای ذهن خودت خوش اومدی 💜</h1>
+<p>احساست رو بشناس، آرامشت رو پیدا کن.</p>
+</div>
+
+<div class="card">
+<h3>🌸 امروز چه احساسی داری؟</h3>
+<input id="mood" placeholder="احساست رو بنویس...">
+<button onclick="saveMood()">ثبت احساس</button>
+<p id="moodResult" class="result"></p>
+</div>
+
+<div class="card">
+<h3>🤖 تحلیل احساسات</h3>
+<input id="thought" placeholder="از حال و هوای امروزت بگو...">
+<button onclick="analyze()">تحلیل متن</button>
+<p id="analysis" class="result"></p>
+</div>
+
+<div class="card">
+<h3>🧘 تمرین آرامش</h3>
+<p>۴ ثانیه دم، ۴ ثانیه مکث و ۶ ثانیه بازدم.</p>
+<button onclick="relax()">شروع تمرین</button>
+<p id="relaxResult" class="result"></p>
+</div>
+
+<script>
+function saveMood() {
+ const mood = document.getElementById("mood").value;
+ if (!mood) return alert("احساست رو بنویس");
+ localStorage.setItem("mood", mood);
+ document.getElementById("moodResult").innerText =
+ "احساست ثبت شد 💜 " + mood;
+}
+function analyze() {
+ const text = document.getElementById("thought").value;
+ if (!text) return alert("متنت رو بنویس");
+ document.getElementById("analysis").innerText =
+ "متنت دریافت شد. در نسخه بعدی تحلیل هوش مصنوعی اضافه می‌شود 💜";
+}
+function relax() {
+ document.getElementById("relaxResult").innerText =
+ "آرام نفس بکش... تو شایسته آرامشی 🌸";
+}
+</script>
+
+</body>
+</html>
